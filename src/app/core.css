@@ -1,0 +1,29 @@
+/* Shared blog styles; each version sets --bg, --fg, --muted, --accent, --card, --line, --font-display */
+.core-page{min-height:100dvh;background:var(--bg);color:var(--fg);padding:clamp(24px,6vw,80px) 20px 120px}
+.core-wrap{max-width:760px;margin:0 auto}
+.core-back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:48px;transition:color .2s}
+.core-back:hover{color:var(--accent)}
+.core-kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--accent);margin:0 0 12px}
+.core-title{font-family:var(--font-display);font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0 0 28px;font-weight:600}
+.core-lede{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 32px}
+.core-empty{border:1px dashed var(--line);border-radius:20px;padding:40px 28px;color:var(--muted);line-height:1.6}
+.core-empty-big{font-family:var(--font-display);font-size:26px;color:var(--fg);margin:0 0 8px}
+.core-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.core-post-card{display:flex;flex-direction:column;gap:6px;padding:28px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;transition:padding .25s}
+.core-post-card:hover{padding-left:10px}
+.core-post-card:hover .core-post-title{color:var(--accent)}
+.core-date{font-size:13px;color:var(--muted)}
+.core-post-title{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);line-height:1.2;transition:color .2s}
+.core-excerpt{color:var(--muted);line-height:1.55}
+.core-tags{display:flex;gap:10px;font-size:12px;color:var(--accent)}
+.core-cover{width:100%;border-radius:18px;margin:0 0 36px}
+.core-prose{font-size:18px;line-height:1.75}
+.core-prose h2{font-family:var(--font-display);font-size:30px;margin:48px 0 12px;line-height:1.2}
+.core-prose h3{font-size:22px;margin:36px 0 8px}
+.core-prose p{margin:0 0 20px}
+.core-prose a{color:var(--accent)}
+.core-prose blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:3px solid var(--accent);color:var(--muted);font-style:italic}
+.core-prose img{max-width:100%;border-radius:14px}
+.core-prose code{background:var(--card);padding:2px 6px;border-radius:6px;font-size:.9em}
+.core-prose pre{background:var(--card);padding:18px;border-radius:12px;overflow:auto}
+.core-prose ul,.core-prose ol{padding-left:22px;margin:0 0 20px}

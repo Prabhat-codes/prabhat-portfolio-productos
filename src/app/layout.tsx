@@ -1,0 +1,21 @@
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+
+export const metadata: Metadata = {
+  title: "Prabhat OS · Product Manager",
+  description: "Engineer turned product manager. Ex-Wells Fargo, MBA at XLRI Jamshedpur. Now shipping: PM roles for 2027.",
+};
+
+export const viewport: Viewport = { themeColor: "#07080a" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
