@@ -45,7 +45,8 @@ export default function QuickView({ position = "bottom-left", ...c }: Props) {
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" style={{ background: "var(--accent)" }} />
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full" style={{ background: "var(--accent)" }} />
         </span>
-        In a hurry? 30-sec version
+        <span className="sm:hidden">30-sec version</span>
+        <span className="hidden sm:inline">In a hurry? 30-sec version</span>
         <AnimatePresence>
           {nudge && !open && (
             <motion.span
