@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { SiteContent } from "@/content/types";
 
 type Props = Pick<SiteContent, "name" | "avatar" | "headline" | "heroStats" | "email" | "resumeUrl" | "links" | "openTo" | "location"> & {
-  position?: "bottom-left" | "bottom-right" | "top-right";
+  position?: "bottom-left" | "bottom-right" | "top-right" | "above-dock";
 };
 
 const why = [
@@ -27,7 +27,7 @@ export default function QuickView({ position = "bottom-left", ...c }: Props) {
     return () => { clearTimeout(t); window.removeEventListener("keydown", k); };
   }, []);
 
-  const pos = position === "bottom-right" ? "bottom-5 right-5" : position === "top-right" ? "top-16 right-4" : "bottom-5 left-5";
+  const pos = position === "bottom-right" ? "bottom-5 right-5" : position === "top-right" ? "top-16 right-4" : position === "above-dock" ? "bottom-[84px] left-4 md:bottom-6 md:left-6" : "bottom-5 left-5";
   const linkedin = c.links.find((l) => /linkedin/i.test(l.label));
 
   return (
