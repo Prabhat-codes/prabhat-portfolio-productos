@@ -6,6 +6,7 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://prabhat-portfolio-productos.vercel.app"),
   title: "Prabhat OS · Product Manager",
   description: "Engineer turned product manager. Ex-Wells Fargo, MBA at XLRI Jamshedpur. Now shipping: PM roles for 2027.",
 };
