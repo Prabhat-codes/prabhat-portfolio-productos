@@ -57,3 +57,10 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-geist), 
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }
 @media (prefers-reduced-motion: reduce) { .beam, .pulse-dot { animation: none; } html { scroll-behavior: auto; } }
+
+/* Hero entrance that runs without JavaScript */
+.hero-in { animation: heroIn .9s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0s); }
+@keyframes heroIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.word-in { display: inline-block; animation: wordIn .9s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0s); }
+@keyframes wordIn { from { transform: translateY(110%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-in, .word-in { animation: none; } }

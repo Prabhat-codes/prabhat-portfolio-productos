@@ -6,6 +6,7 @@ import { Counter, Reveal } from "@/components/motion";
 import CommandPalette, { PaletteButton } from "@/components/CommandPalette";
 import CaseTabs from "@/components/CaseTabs";
 import Spot from "@/components/Spot";
+import GitHubLive from "@/components/GitHubLive";
 
 export const revalidate = 60;
 
@@ -66,30 +67,30 @@ export default async function Home() {
         <div className="glow pointer-events-none absolute inset-0" />
         <div className="grid-bg pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-20 text-center md:pb-28 md:pt-28">
-          <Reveal>
+          <div className="hero-in" style={{ ["--d" as string]: "0s" }}>
             <a href="#plans" className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3 text-xs text-[#c9cdd5] backdrop-blur transition hover:border-white/20 sm:text-sm">
               <span className="rounded-full bg-[var(--lime)] px-2 py-0.5 text-[11px] font-semibold text-black">v27.0</span>
               Now available for Product Manager roles
               <span className="transition group-hover:translate-x-0.5">→</span>
             </a>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </div>
+          <div className="hero-in" style={{ ["--d" as string]: "0.1s" }}>
             <h1 className="text-gradient mx-auto mt-8 max-w-4xl text-[13vw] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-7xl md:text-[88px]">
               The PM who already knows how it gets built.
             </h1>
-          </Reveal>
-          <Reveal delay={0.2}>
+          </div>
+          <div className="hero-in" style={{ ["--d" as string]: "0.2s" }}>
             <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-[var(--muted)] md:text-lg">{c.subhead}</p>
-          </Reveal>
-          <Reveal delay={0.3}>
+          </div>
+          <div className="hero-in" style={{ ["--d" as string]: "0.3s" }}>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <a href="#cases" className="rounded-xl bg-white px-5 py-3 text-sm font-medium text-black shadow-[0_0_0_1px_rgba(255,255,255,.1),0_8px_30px_rgba(139,123,255,.35)] transition hover:-translate-y-0.5">Read the PRDs</a>
               <a href={c.resumeUrl} target="_blank" className="rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm transition hover:bg-white/[0.07]">Download résumé ↓</a>
             </div>
-          </Reveal>
+          </div>
 
           {/* product shot */}
-          <Reveal delay={0.4}>
+          <div className="hero-in" style={{ ["--d" as string]: "0.4s" }}>
             <div className="relative mx-auto mt-16 max-w-4xl md:mt-20">
               <div className="absolute -inset-x-10 -top-10 bottom-0 bg-[radial-gradient(closest-side,rgba(139,123,255,.25),transparent)] blur-2xl" />
               <div className="border-gradient relative overflow-hidden rounded-2xl bg-[#0b0d10]/90 text-left shadow-2xl">
@@ -127,7 +128,7 @@ export default async function Home() {
                 </div>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -269,6 +270,8 @@ export default async function Home() {
           })}
         </div>
       </section>
+
+      <GitHubLive />
 
       {/* leadership */}
       <section className="mx-auto max-w-6xl px-5 py-24 md:py-32">
