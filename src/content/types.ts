@@ -34,6 +34,7 @@ export type Build = {
   year: string;
   category: string;
   featured?: boolean;
+  image?: string;
 };
 
 export type Achievement = { title: string; detail: string; year: string; category: string };

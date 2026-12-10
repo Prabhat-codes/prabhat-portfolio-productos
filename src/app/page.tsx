@@ -7,6 +7,7 @@ import { Counter, Reveal } from "@/components/motion";
 import CommandPalette, { PaletteButton } from "@/components/CommandPalette";
 import CaseTabs from "@/components/CaseTabs";
 import Icon from "@/components/Icon";
+import BuildPopup from "@/components/BuildPopup";
 import Spot from "@/components/Spot";
 import GitHubLive from "@/components/GitHubLive";
 
@@ -216,18 +217,25 @@ export default async function Home() {
             const span = i === 0 ? "md:col-span-4 md:row-span-2" : i < 3 ? "md:col-span-2" : "md:col-span-2";
             return (
               <Reveal key={b.name} delay={(i % 3) * 0.05} className={span}>
-                <Spot href={b.href} className="group flex h-full flex-col justify-between p-6 md:p-7">
-                  <div className="flex items-center justify-between gap-3">
+                <BuildPopup build={b} className="h-full">
+                <Spot className="group relative flex h-full flex-col justify-between overflow-hidden p-6 md:p-7">
+                  {b.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={b.image} alt="" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top opacity-25 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-45" />
+                  )}
+                  {b.image && <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--card)] via-[var(--card)]/80 to-transparent" />}
+                  <div className="relative flex items-center justify-between gap-3">
                     <span className="rounded-md border border-white/10 px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">{b.category} · {b.year}</span>
-                    <span className="text-[var(--muted)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white">{b.href ? "↗" : <Icon name="lock" size={14} weight="bold" />}</span>
+                    <span className="text-[var(--muted)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white">{b.href ? "View ↗" : <Icon name="lock" size={14} weight="bold" />}</span>
                   </div>
-                  <div className={i === 0 ? "mt-24" : "mt-10"}>
+                  <div className={`relative ${i === 0 ? "mt-24" : "mt-10"}`}>
                     <h3 className={`${i === 0 ? "text-4xl md:text-6xl" : "text-xl"} font-semibold tracking-tight`}>{b.name}</h3>
                     <p className={`mt-2 ${i === 0 ? "text-lg" : "text-sm"} text-[#b3a9ff]`}>{b.tagline}</p>
                     <p className={`mt-3 leading-relaxed text-[var(--muted)] ${i === 0 ? "max-w-md" : "text-sm"}`}>{b.description}</p>
                     <p className="mt-4 font-mono text-[11px] text-[#5d626c]">{b.stack.join(" / ")}</p>
                   </div>
                 </Spot>
+                </BuildPopup>
               </Reveal>
             );
           })}
