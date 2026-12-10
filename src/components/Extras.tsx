@@ -2,9 +2,10 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
+import Icon from "@/components/Icon";
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
-const EMOJI = ["🥋", "🏔️", "🚀", "📈", "✨", "🎯", "🧠", "🏓"];
+const EMOJI = ["belt", "mountain", "rocket", "sparkle", "trophy", "pen", "pingpong", "bolt"];
 
 /** Small delights: a console hello for curious devs, a Konami easter egg, and a thank-you when you reach the end. */
 export default function Extras({ email }: { email: string }) {
@@ -13,7 +14,7 @@ export default function Extras({ email }: { email: string }) {
 
   useEffect(() => {
     console.log(
-      "%cHey, you opened the console 👋%c\nI like people who look under the hood. Try the Konami code (↑↑↓↓←→←→BA).\nOr just say hi: " + email,
+      "%cHey, you opened the console%c\nI like people who look under the hood. Try the Konami code (↑↑↓↓←→←→BA).\nOr just say hi: " + email,
       "font: 700 16px system-ui; color: #ff7a45",
       "font: 13px system-ui",
     );
@@ -57,7 +58,7 @@ export default function Extras({ email }: { email: string }) {
                 animate={{ y: "110vh", rotate: (i % 2 ? 1 : -1) * 360 }}
                 transition={{ duration: 2.4 + (i % 5) * 0.35, delay: (i % 10) * 0.08, ease: "easeIn" }}
               >
-                {EMOJI[i % EMOJI.length]}
+                <Icon name={EMOJI[i % EMOJI.length]} size={34} className="text-[var(--accent)]" />
               </motion.span>
             ))}
             <motion.p
@@ -66,7 +67,7 @@ export default function Extras({ email }: { email: string }) {
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl px-6 py-4 text-center text-lg font-bold shadow-2xl"
               style={{ background: "var(--fg)", color: "var(--bg)" }}
             >
-              You found the easter egg 🎉<br />
+              You found the easter egg<br />
               <span className="text-sm font-medium opacity-80">Curiosity is a PM superpower. Let&apos;s talk.</span>
             </motion.p>
           </motion.div>
@@ -82,7 +83,7 @@ export default function Extras({ email }: { email: string }) {
             className="fixed bottom-24 left-1/2 z-[150] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl border px-5 py-4 text-sm shadow-2xl"
             style={{ background: "var(--bg)", color: "var(--fg)", borderColor: "var(--line)" }}
           >
-            <b>You read all the way down. Thank you 🙏</b>
+            <b className="flex items-center gap-2"><Icon name="thanks" size={20} className="text-[var(--accent)]" />You read all the way down. Thank you.</b>
             <span className="mt-1 block" style={{ color: "var(--muted)" }}>That&apos;s rarer than you&apos;d think. Tap to say hi →</span>
           </motion.a>
         )}

@@ -18,16 +18,16 @@ export default function CaseTabs({ cases }: { cases: CaseStudy[] }) {
   return (
     <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
       {/* list */}
-      <div className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
+      <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-col">
         {cases.map((c, i) => (
           <button
             key={c.slug}
             onClick={() => { setActive(i); setTab("problem"); }}
-            className={`group relative min-w-[250px] shrink-0 rounded-xl border p-4 text-left transition lg:min-w-0 ${i === active ? "border-white/15 bg-white/[0.05]" : "border-transparent hover:bg-white/[0.03]"}`}
+            className={`group relative rounded-xl border p-3 text-left transition md:p-4 ${i === active ? "border-white/15 bg-white/[0.05]" : "border-transparent hover:bg-white/[0.03]"}`}
           >
             {i === active && <motion.span layoutId="case-bar" className="absolute bottom-3 left-0 top-3 w-[2px] rounded bg-[var(--accent)]" />}
             <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">PRD-{String(i + 1).padStart(3, "0")} · {c.org}</p>
-            <p className={`mt-1.5 text-[15px] leading-snug ${i === active ? "text-white" : "text-[#b9bec7]"}`}>{c.title}</p>
+            <p className={`mt-1.5 text-[13px] leading-snug md:text-[15px] ${i === active ? "text-white" : "text-[#b9bec7]"}`}>{c.title}</p>
           </button>
         ))}
       </div>

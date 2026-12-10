@@ -16,7 +16,6 @@ export default function CommandPalette({ email, resume, links }: { email: string
   const cmds: Cmd[] = useMemo(
     () => [
       { id: "overview", label: "Overview", hint: "Hero", group: "Navigate", run: () => go("top") },
-      { id: "specs", label: "Spec sheet", hint: "At a glance", group: "Navigate", run: () => go("specs") },
       { id: "cases", label: "Case studies (PRDs)", hint: "Problem → outcome", group: "Navigate", run: () => go("cases") },
       { id: "changelog", label: "Changelog", hint: "Career timeline", group: "Navigate", run: () => go("changelog") },
       { id: "builds", label: "Shipped builds", hint: "Side projects", group: "Navigate", run: () => go("builds") },

@@ -65,7 +65,7 @@ export type SiteContent = {
   achievements: Achievement[];
   education: Education[];
   skills: { group: string; items: string[] }[];
-  life: { title: string; detail: string; emoji: string }[];
+  life: { title: string; detail: string; icon: string }[];
   quote: { text: string; by: string };
 };
 

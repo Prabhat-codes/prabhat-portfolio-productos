@@ -56,7 +56,7 @@ export default function QuickView({ position = "bottom-left", ...c }: Props) {
               className="absolute -top-11 left-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium shadow-md"
               style={{ background: "var(--fg)", color: "var(--bg)" }}
             >
-              Recruiter? Start here 👇
+              Recruiter? Start here ↓
             </motion.span>
           )}
         </AnimatePresence>

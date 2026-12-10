@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/content/types";
+import Icon from "@/components/Icon";
 
 type Msg = { from: "bot" | "me"; text: string };
 type QA = { q: string; keys: string[]; a: (c: SiteContent) => string };
@@ -14,7 +15,7 @@ const QAS: QA[] = [
   { q: "What are you best at?", keys: ["strength", "good at", "superpower", "skill"], a: () => "Translating. I can sit with engineers, users and business people and turn what they say into something shippable. And I prototype: if an idea needs proof, I'll build a clickable version over the weekend." },
   { q: "When can you join?", keys: ["join", "available", "start", "notice", "when", "graduat"], a: (c) => `I'm in the XLRI Jamshedpur batch of 2025–27, so I'm ${c.openTo.toLowerCase()}. Happy to chat about internships or projects before that.` },
   { q: "Do you still code?", keys: ["code", "coding", "tech", "build", "develop", "stack"], a: (c) => `Yes! On weekends. Recent builds include ${c.builds.slice(0, 3).map((b) => b.name).join(", ")}. React, Next.js, Python and Supabase are my usual tools.` },
-  { q: "Something fun about you?", keys: ["fun", "hobby", "hobbies", "personal", "interest"], a: (c) => c.life.slice(0, 3).map((l) => `${l.emoji} ${l.title}: ${l.detail}`).join("  ·  ") },
+  { q: "Something fun about you?", keys: ["fun", "hobby", "hobbies", "personal", "interest"], a: (c) => c.life.slice(0, 3).map((l) => `${l.title}: ${l.detail}`).join("  ·  ") },
   { q: "How do I reach you?", keys: ["contact", "reach", "email", "phone", "call", "hire"], a: (c) => `Email ${c.email} or call ${c.phone}. My résumé is at ${c.resumeUrl} and LinkedIn is in the footer.` },
 ];
 
@@ -31,7 +32,7 @@ function answer(input: string, c: SiteContent) {
 
 export default function AskBot({ content, inline = false }: { content: SiteContent; inline?: boolean }) {
   const [open, setOpen] = useState(inline);
-  const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: `Hi! I'm ${content.shortName}'s pocket assistant. Pick a question or type your own 👇` }]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: `Hi! I'm ${content.shortName}'s pocket assistant. Pick a question or type your own.` }]);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
   const [asked, setAsked] = useState<string[]>([]);
@@ -106,7 +107,7 @@ export default function AskBot({ content, inline = false }: { content: SiteConte
           style={{ background: "var(--accent)", color: "#fff" }}
           aria-label={`Ask ${content.shortName} a question`}
         >
-          💬
+          <Icon name="chat" size={26} weight="fill" />
         </motion.button>
       )}
     </div>

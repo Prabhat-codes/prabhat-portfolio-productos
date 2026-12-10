@@ -6,6 +6,7 @@ import AskBot from "@/components/AskBot";
 import { Counter, Reveal } from "@/components/motion";
 import CommandPalette, { PaletteButton } from "@/components/CommandPalette";
 import CaseTabs from "@/components/CaseTabs";
+import Icon from "@/components/Icon";
 import Spot from "@/components/Spot";
 import GitHubLive from "@/components/GitHubLive";
 
@@ -25,17 +26,6 @@ export default async function Home() {
     ...c.education.slice(0, 2).map((e) => ({ title: `${e.degree} · ${e.school.split(",")[0].split("–")[0].trim()}`, period: e.period, body: `${e.score}${e.note ? ` · ${e.note}` : ""}`, notes: [] as string[], tags: ["Education"], type: "Major upgrade" })),
   ].sort((a, b) => lastYear(b.period) - lastYear(a.period));
 
-  const specs: [string, string][] = [
-    ["Core", "B.Tech Computer Science (9.06) + MBA, XLRI Jamshedpur"],
-    ["Shipping record", "21 months as a Software Engineer at Wells Fargo"],
-    ["Reach", "Platforms touching 68M customer data syncs"],
-    ["Reliability", "99% uptime across 6 apps"],
-    ["Integrations", "400+ APIs across 8 teams"],
-    ["Stakeholder bandwidth", "40+ US–India stakeholders and vendors"],
-    ["Promotion speed", "Fast-track promotion in under a year"],
-    ["Certified", "Microsoft AZ-900 · AI-900"],
-    ["Extras", "Taekwondo black belt · Kedarkantha summit"],
-  ];
 
   return (
     <main id="top" className="relative overflow-x-clip">
@@ -134,11 +124,25 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* case studies */}
+      <section id="cases" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 md:py-32">
+        <Reveal>
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Case studies</p>
+              <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Four problems I solved.</h2>
+            </div>
+            <p className="max-w-sm text-[var(--muted)]">Pick one to see the problem, what I did, and what changed.</p>
+          </div>
+        </Reveal>
+        <Reveal><CaseTabs cases={c.caseStudies} /></Reveal>
+      </section>
+
       {/* logos strip */}
       <section className="border-y border-white/[0.06] py-10">
         <p className="text-center text-xs uppercase tracking-[0.2em] text-[#5d626c]">Worked with teams at</p>
         <div className="mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-5 text-lg font-semibold tracking-tight text-white/40 md:text-2xl">
-          {["Wells Fargo", "Pidilite", "XLRI", "FlaskAI", "IAESTE", "Tata Consumer", "MIT Manipal"].map((n) => (
+          {["Wells Fargo", "Pidilite", "XLRI", "FlaskAI", "IAESTE", "MIT Manipal"].map((n) => (
             <span key={n} className="transition hover:text-white">{n}</span>
           ))}
         </div>
@@ -160,49 +164,6 @@ export default async function Home() {
               </Spot>
             </Reveal>
           ))}
-        </div>
-      </section>
-
-      {/* case studies */}
-      <section id="cases" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 md:py-32">
-        <Reveal>
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Case studies</p>
-              <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Every project, written up as a PRD.</h2>
-            </div>
-            <p className="max-w-sm text-[var(--muted)]">Pick a document, then switch between problem, approach and outcome.</p>
-          </div>
-        </Reveal>
-        <Reveal><CaseTabs cases={c.caseStudies} /></Reveal>
-      </section>
-
-      {/* spec sheet */}
-      <section id="specs" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 md:py-32">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <Reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Tech specs</p>
-            <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">Full spec sheet.</h2>
-            <p className="mt-4 max-w-sm leading-relaxed text-[var(--muted)]">Everything a hiring manager scans for, in one table.</p>
-            <div className="mt-8 flex items-center gap-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.avatar} alt={c.name} className="h-16 w-16 rounded-2xl object-cover ring-1 ring-white/10" />
-              <div>
-                <p className="font-medium">{c.name}</p>
-                <p className="text-sm text-[var(--muted)]">{c.location}</p>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <dl className="border-gradient overflow-hidden rounded-2xl bg-[var(--card)]">
-              {specs.map(([k, v], i) => (
-                <div key={k} className={`grid grid-cols-[130px_1fr] gap-4 px-5 py-4 text-sm sm:grid-cols-[200px_1fr] md:px-7 ${i ? "border-t border-white/[0.06]" : ""}`}>
-                  <dt className="text-[var(--muted)]">{k}</dt>
-                  <dd className="text-white">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
         </div>
       </section>
 
@@ -258,7 +219,7 @@ export default async function Home() {
                 <Spot href={b.href} className="group flex h-full flex-col justify-between p-6 md:p-7">
                   <div className="flex items-center justify-between gap-3">
                     <span className="rounded-md border border-white/10 px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">{b.category} · {b.year}</span>
-                    <span className="text-[var(--muted)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white">{b.href ? "↗" : "🔒"}</span>
+                    <span className="text-[var(--muted)] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white">{b.href ? "↗" : <Icon name="lock" size={14} weight="bold" />}</span>
                   </div>
                   <div className={i === 0 ? "mt-24" : "mt-10"}>
                     <h3 className={`${i === 0 ? "text-4xl md:text-6xl" : "text-xl"} font-semibold tracking-tight`}>{b.name}</h3>
@@ -344,7 +305,7 @@ export default async function Home() {
             <div className="mt-6 grid grid-cols-2 gap-3">
               {c.life.map((l) => (
                 <div key={l.title} className="rounded-xl border border-white/[0.06] bg-black/30 p-4">
-                  <span className="text-2xl">{l.emoji}</span>
+                  <span className="text-[var(--accent)]"><Icon name={l.icon} size={28} /></span>
                   <p className="mt-2 text-sm font-medium">{l.title}</p>
                   <p className="mt-1 text-xs leading-snug text-[var(--muted)]">{l.detail}</p>
                 </div>
