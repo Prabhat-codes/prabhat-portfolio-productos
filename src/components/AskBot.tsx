@@ -38,6 +38,12 @@ export default function AskBot({ content, inline = false }: { content: SiteConte
   const [asked, setAsked] = useState<string[]>([]);
   const box = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (inline || !open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [inline, open]);
   useEffect(() => { const el = box.current; if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" }); }, [msgs, typing]);
 
   const ask = (q: string) => {

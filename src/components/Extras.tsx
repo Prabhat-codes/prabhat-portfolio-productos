@@ -15,6 +15,12 @@ export default function Extras({ email, resumeUrl }: { email: string; resumeUrl?
   const [exitCard, setExitCard] = useState(false);
   const [copied, setCopied] = useState(false);
   const [mailCopied, setMailCopied] = useState(false);
+  useEffect(() => {
+    if (!exitCard) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setExitCard(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [exitCard]);
 
   useEffect(() => {
     console.log(
