@@ -12,6 +12,7 @@ import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
 import Extras from "@/components/Extras";
 import SelectShare from "@/components/SelectShare";
+import NavSpy from "@/components/NavSpy";
 import AskBot from "@/components/AskBot";
 import { Counter, Reveal } from "@/components/motion";
 import CommandPalette, { PaletteButton } from "@/components/CommandPalette";
@@ -45,6 +46,7 @@ export default async function Home() {
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
       <Extras email={c.email} resumeUrl={c.resumeUrl} />
       <SelectShare name={c.name} />
+      <NavSpy />
       <AskBot content={c} />
       <CommandPalette email={c.email} resume={c.resumeUrl} links={c.links} />
       <Terminal c={c} />
