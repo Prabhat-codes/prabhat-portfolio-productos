@@ -3,6 +3,7 @@ import TabTitle from "@/components/TabTitle";
 import Appearance from "@/components/Appearance";
 import FeatureFlags from "@/components/FeatureFlags";
 import MetricTree from "@/components/MetricTree";
+import StatusStrip from "@/components/StatusStrip";
 import Terminal from "@/components/Terminal";
 import Shortcuts from "@/components/Shortcuts";
 import { getContent } from "@/lib/data";
@@ -346,6 +347,7 @@ export default async function Home() {
 
       <MetricTree />
       <FeatureFlags />
+      <StatusStrip />
 
       {/* plans: 2x2 on laptop, heading takes the first tile */}
       <section id="plans" className="relative scroll-mt-20 overflow-hidden py-14 md:py-20">
