@@ -128,7 +128,7 @@ export default async function Home() {
       </section>
 
       {/* case studies */}
-      <section id="cases" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 md:py-32">
+      <section id="cases" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 md:py-20">
         <Reveal>
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -152,7 +152,7 @@ export default async function Home() {
       </section>
 
       {/* principles */}
-      <section className="mx-auto max-w-6xl px-5 py-24 md:py-32">
+      <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Operating principles</p>
           <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Built on four defaults.</h2>
@@ -171,16 +171,16 @@ export default async function Home() {
       </section>
 
       {/* changelog */}
-      <section id="changelog" className="scroll-mt-20 border-y border-white/[0.06] bg-[#090a0d] py-24 md:py-32">
+      <section id="changelog" className="scroll-mt-20 border-y border-white/[0.06] bg-[#090a0d] py-14 md:py-20">
         <div className="mx-auto max-w-4xl px-5">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Changelog</p>
             <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">Release history.</h2>
           </Reveal>
-          <ol className="relative mt-14 border-l border-white/10">
+          <ol className="relative mt-10 border-l border-white/10">
             {changelog.map((e, i) => (
               <Reveal key={e.title} delay={0.04}>
-                <li className="relative pb-14 pl-8 md:grid md:grid-cols-[150px_1fr] md:gap-8 md:pl-10">
+                <li className={`relative pl-8 md:grid md:grid-cols-[150px_1fr] md:gap-8 md:pl-10 ${i === changelog.length - 1 ? "pb-1" : "pb-10"}`}>
                   <span className={`absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full ${i === 0 ? "pulse-dot bg-[var(--lime)]" : "bg-[var(--accent)]"}`} />
                   <div className="mb-3 md:mb-0">
                     <p className="font-mono text-sm text-white">v{String(lastYear(e.period)).slice(2)}.{changelog.length - i - 1}</p>
@@ -209,7 +209,7 @@ export default async function Home() {
       </section>
 
       {/* builds */}
-      <section id="builds" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 md:py-32">
+      <section id="builds" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-14 md:py-20">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Shipped</p>
           <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Side projects that real people use.</h2>
@@ -247,7 +247,7 @@ export default async function Home() {
       <GitHubLive />
 
       {/* leadership */}
-      <section className="mx-auto max-w-6xl px-5 py-24 md:py-32">
+      <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Team leadership</p>
           <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">Scaling people, not just code.</h2>
@@ -269,7 +269,7 @@ export default async function Home() {
       </section>
 
       {/* benchmarks */}
-      <section id="benchmarks" className="scroll-mt-20 border-y border-white/[0.06] bg-[#090a0d] py-24 md:py-32">
+      <section id="benchmarks" className="scroll-mt-20 border-y border-white/[0.06] bg-[#090a0d] py-14 md:py-20">
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Benchmarks</p>
@@ -325,42 +325,61 @@ export default async function Home() {
         </Reveal>
       </section>
 
-      {/* plans */}
-      <section id="plans" className="relative scroll-mt-20 overflow-hidden py-24 md:py-32">
+      {/* plans: 2x2 on laptop, heading takes the first tile */}
+      <section id="plans" className="relative scroll-mt-20 overflow-hidden py-14 md:py-20">
         <div className="glow pointer-events-none absolute inset-0 rotate-180 opacity-70" />
-        <div className="relative mx-auto max-w-6xl px-5">
-          <Reveal>
-            <div className="text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Pricing</p>
-              <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-6xl">Pick a plan. Every one starts with a conversation.</h2>
-            </div>
-          </Reveal>
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className="relative mx-auto max-w-5xl px-5">
+          <div className="grid gap-4 md:grid-cols-2">
+            <Reveal className="flex flex-col justify-center md:pr-6">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Say hello</p>
+              <h2 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">Start with a conversation.</h2>
+            </Reveal>
             {[
-              { name: "Coffee chat", price: "Free", per: "20 minutes", items: ["Talk product, careers or XLRI", "Any time zone", "No slides, I promise"], cta: "Book a chat", href: `mailto:${c.email}?subject=Coffee%20chat`, hi: false },
-              { name: "Full-time PM", price: "2027", per: "start date", items: ["Engineering depth + MBA toolkit", "Comfortable with ambiguity and stakeholders", "Ships from week one"], cta: "Start the conversation", href: `mailto:${c.email}?subject=PM%20role`, hi: true },
-              { name: "Build together", price: "Weekend", per: "prototype", items: ["Side projects and hackathons", "Case competitions", "Anything with a clear user"], cta: "Pitch me an idea", href: `mailto:${c.email}?subject=Let%27s%20build`, hi: false },
+              { name: "Coffee chat", line: "20 minutes. Free. No slides.", cta: "Ask for a chat", href: `mailto:${c.email}?subject=Coffee%20chat`, icon: "coffee", hi: false },
+              { name: "Work together", line: "Product roles, starting 2027.", cta: "Start the conversation", href: `mailto:${c.email}?subject=PM%20role`, icon: "briefcase", hi: true },
+              { name: "Build something", line: "A weekend prototype with a clear user.", cta: "Pitch me an idea", href: `mailto:${c.email}?subject=Let%27s%20build`, icon: "idea", hi: false },
             ].map((p, i) => (
               <Reveal key={p.name} delay={i * 0.08}>
-                <div className={`border-gradient relative flex h-full flex-col rounded-2xl p-7 md:p-8 ${p.hi ? "bg-gradient-to-b from-[#1a1640] to-[var(--card)] shadow-[0_0_60px_-15px_rgba(139,123,255,.6)]" : "bg-[var(--card)]"}`}>
-                  {p.hi && <span className="absolute right-5 top-5 rounded-full bg-[var(--lime)] px-2.5 py-0.5 text-[11px] font-semibold text-black">Most popular</span>}
-                  <p className="font-medium">{p.name}</p>
-                  <p className="mt-6 text-5xl font-semibold tracking-tight">{p.price}</p>
-                  <p className="mt-1 text-sm text-[var(--muted)]">{p.per}</p>
-                  <ul className="mt-8 flex-1 space-y-3 text-sm">
-                    {p.items.map((it) => <li key={it} className="flex gap-3"><span className="text-[var(--lime)]">✓</span><span className="text-[#c9cdd5]">{it}</span></li>)}
-                  </ul>
-                  <a href={p.href} className={`mt-8 rounded-xl px-4 py-3 text-center text-sm font-medium transition ${p.hi ? "bg-white text-black hover:bg-white/85" : "border border-white/10 hover:bg-white/[0.06]"}`}>{p.cta}</a>
+                <div
+                  className={`border-gradient group relative grid h-full grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 rounded-2xl p-6 transition duration-300 hover:-translate-y-1.5 md:p-7 ${p.hi ? "bg-gradient-to-br from-[#2a2170] to-[#151233] shadow-[0_0_60px_-15px_rgba(139,123,255,.6)]" : "bg-[var(--card)]"}`}
+                >
+                  <p className="text-2xl font-semibold tracking-tight">{p.name}</p>
+                  <span className={`row-span-2 grid h-14 w-14 place-items-center rounded-2xl ${p.hi ? "bg-white/15 text-white" : "bg-white/[0.06] text-[var(--accent)]"}`}>
+                    <Icon name={p.icon} size={30} />
+                  </span>
+                  <p className="text-sm text-[var(--muted)]">{p.line}</p>
+                  <a
+                    href={p.href}
+                    className={`col-span-2 mt-5 rounded-xl px-4 py-3 text-center text-sm font-medium transition ${p.hi ? "bg-white text-black hover:bg-white/85" : "border border-white/10 hover:bg-white/[0.06]"}`}
+                  >
+                    {p.cta}
+                  </a>
                 </div>
               </Reveal>
             ))}
           </div>
           <Reveal>
-            <div className="mt-14 flex flex-col items-center gap-3 text-center text-sm text-[var(--muted)] md:flex-row md:justify-center md:gap-8">
-              <a href={`mailto:${c.email}`} className="transition hover:text-white">{c.email}</a>
-              <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="transition hover:text-white">{c.phone}</a>
-              {c.links.filter((l) => !l.href.startsWith("mailto")).map((l) => (
-                <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="transition hover:text-white">{l.label} ↗</a>
+            <div className="mt-10 flex justify-center gap-3">
+              {[
+                { label: "Email", href: `mailto:${c.email}`, icon: "mail", brand: "#ea4335", ext: false },
+                { label: `Call ${c.phone}`, href: `tel:${c.phone.replace(/\s/g, "")}`, icon: "phone", brand: "#22c55e", ext: false },
+                ...c.links.filter((l) => !l.href.startsWith("mailto")).map((l) => {
+                  const gh = l.label.toLowerCase().includes("git");
+                  return { label: l.label, href: l.href, icon: gh ? "github" : "linkedin", brand: gh ? "#e6edf3" : "#0a66c2", ext: true };
+                }),
+              ].map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target={l.ext ? "_blank" : undefined}
+                  rel={l.ext ? "noreferrer" : undefined}
+                  aria-label={l.label}
+                  title={l.label}
+                  style={{ ["--brand" as string]: l.brand }}
+                  className="grid h-13 w-13 place-items-center rounded-full border border-white/10 bg-white/[0.03] p-3.5 text-[var(--muted)] transition hover:-translate-y-0.5 hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                >
+                  <Icon name={l.icon} size={22} />
+                </a>
               ))}
             </div>
           </Reveal>

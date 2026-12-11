@@ -20,7 +20,7 @@ export default function CommandPalette({ email, resume, links }: { email: string
       { id: "changelog", label: "Changelog", hint: "Career timeline", group: "Navigate", run: () => go("changelog") },
       { id: "builds", label: "Shipped builds", hint: "Side projects", group: "Navigate", run: () => go("builds") },
       { id: "bench", label: "Benchmarks", hint: "Awards & ranks", group: "Navigate", run: () => go("benchmarks") },
-      { id: "plans", label: "Hire plans", hint: "Contact", group: "Navigate", run: () => go("plans") },
+      { id: "plans", label: "Say hello", hint: "Contact", group: "Navigate", run: () => go("plans") },
       { id: "blog", label: "Read the blog", hint: "/blog", group: "Navigate", run: () => (window.location.href = "/blog") },
       {
         id: "copy", label: "Copy email address", hint: email, group: "Actions",
