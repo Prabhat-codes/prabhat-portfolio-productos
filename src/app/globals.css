@@ -150,3 +150,11 @@ header nav a[data-active]::after { content: ""; position: absolute; left: 0; rig
 html.light .text-white\/25, html.light .text-white\/35, html.light .text-white\/40, html.light .text-white\/45,
 html.light .text-white\/50, html.light .text-white\/55 { color: color-mix(in oklab, var(--color-white) 72%, transparent); }
 html.light .text-white\/60, html.light .text-white\/65 { color: color-mix(in oklab, var(--color-white) 78%, transparent); }
+
+/* Light mode: pastel status colours are too faint on cream/white, use deeper shades */
+html.light .text-rose-300, html.light .text-rose-400, html.light .text-red-400 { color: #be123c; }
+html.light .text-emerald-300, html.light .text-emerald-400, html.light .text-green-400 { color: #047857; }
+html.light .text-amber-300, html.light .text-amber-400 { color: #b45309; }
+html.light .text-sky-300, html.light .text-sky-400 { color: #0369a1; }
+html.light .border-rose-400, html.light .border-rose-400\/50 { border-color: #e11d48; }
+html.light .border-emerald-400, html.light .border-emerald-400\/50 { border-color: #059669; }
