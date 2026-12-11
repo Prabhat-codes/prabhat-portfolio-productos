@@ -12,7 +12,9 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prabhat-portfolio-productos.vercel.app"),
-  alternates: { types: { "text/markdown": "/prabhat.md" } },
+  openGraph: { type: "profile", firstName: "Prabhat", lastName: "Namdharani", siteName: "Prabhat OS · Product Manager", url: "/", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
+  alternates: { canonical: "/", types: { "text/markdown": "/prabhat.md" } },
   title: "Prabhat OS · Product Manager",
   description: "Engineer turned product manager. Ex-Wells Fargo, MBA at XLRI Jamshedpur. Now shipping: PM roles for 2027.",
 };
@@ -26,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript + bootScript }} />
       </head>
       <body>
+        <a href="#top" className="skip-link">Skip to content</a>
         <Boot />
         {children}
         <Tracker />
