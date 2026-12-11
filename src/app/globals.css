@@ -95,3 +95,11 @@ html.light [class*="to-[#151233]"] { --tw-gradient-to: #f7f6ff; }
 /* Feature flags */
 html.recruiter [data-extra] { display: none; }
 html.compact main > section { padding-top: 2.25rem !important; padding-bottom: 2.25rem !important; }
+
+/* Boot screen */
+.boot-screen { display: none; }
+html.boot .boot-screen { display: flex; }
+html.boot body { overflow: hidden; }
+html.boot .hero-in, html.boot .word-in { animation-play-state: paused; }
+.boot-line { animation: bootLine .25s ease-out both; }
+@keyframes bootLine { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }

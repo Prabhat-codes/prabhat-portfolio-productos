@@ -43,5 +43,3 @@ export function useTheme() {
   return { light, toggle };
 }
 
-export const themeScript =
-  "try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}";

@@ -4,7 +4,8 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Tracker from "@/components/Tracker";
-import { themeScript } from "@/components/ThemeSwitch";
+import { bootScript, themeScript } from "@/lib/headScripts";
+import Boot from "@/components/Boot";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
@@ -22,9 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + bootScript }} />
       </head>
       <body>
+        <Boot />
         {children}
         <Tracker />
         <Analytics />
