@@ -4,6 +4,7 @@ import Appearance from "@/components/Appearance";
 import FeatureFlags from "@/components/FeatureFlags";
 import MetricTree from "@/components/MetricTree";
 import StatusStrip from "@/components/StatusStrip";
+import HeroHeadline from "@/components/HeroHeadline";
 import Terminal from "@/components/Terminal";
 import Shortcuts from "@/components/Shortcuts";
 import { getContent } from "@/lib/data";
@@ -83,9 +84,7 @@ export default async function Home() {
             </a>
           </div>
           <div className="hero-in" style={{ ["--d" as string]: "0.1s" }}>
-            <h1 className="text-gradient mx-auto mt-8 max-w-4xl text-[13vw] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-7xl md:text-[88px]">
-              The PM who already knows how it gets built.
-            </h1>
+            <HeroHeadline />
           </div>
           <div className="hero-in" style={{ ["--d" as string]: "0.2s" }}>
             <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-[var(--muted)] md:text-lg">{c.subhead}</p>
