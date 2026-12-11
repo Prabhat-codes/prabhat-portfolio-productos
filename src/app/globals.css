@@ -144,3 +144,9 @@ header nav a[data-active]::after { content: ""; position: absolute; left: 0; rig
   header a, header button { position: relative; }
   header a::before, header button::before { content: ""; position: absolute; inset: -6px -4px; min-height: 44px; }
 }
+
+/* Contrast: faint white text must still reach 4.5:1 for small labels (WCAG AA) */
+.text-white\/25, .text-white\/35, .text-white\/40, .text-white\/45 { color: color-mix(in oklab, var(--color-white) 58%, transparent); }
+html.light .text-white\/25, html.light .text-white\/35, html.light .text-white\/40, html.light .text-white\/45,
+html.light .text-white\/50, html.light .text-white\/55 { color: color-mix(in oklab, var(--color-white) 72%, transparent); }
+html.light .text-white\/60, html.light .text-white\/65 { color: color-mix(in oklab, var(--color-white) 78%, transparent); }
