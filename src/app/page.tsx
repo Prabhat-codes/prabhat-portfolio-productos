@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TabTitle from "@/components/TabTitle";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -31,6 +32,7 @@ export default async function Home() {
 
   return (
     <main id="top" className="relative overflow-x-clip">
+      <TabTitle titles={{ top: "Prabhat OS", cases: "PRDs · Prabhat OS", changelog: "Release notes · Prabhat OS", builds: "Shipped · Prabhat OS", benchmarks: "Benchmarks · Prabhat OS", plans: "Say hello · Prabhat OS" }} away={"Build paused…"} />
       <JsonLd content={c} />
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
       <Extras email={c.email} />
