@@ -4,7 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Tracker from "@/components/Tracker";
-import { bootScript, themeScript } from "@/lib/headScripts";
+import { bootScript, themeScript, noscriptStyle } from "@/lib/headScripts";
 import Boot from "@/components/Boot";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -26,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript + bootScript }} />
+        <noscript dangerouslySetInnerHTML={{ __html: noscriptStyle }} />
       </head>
       <body>
         <a href="#top" className="skip-link">Skip to content</a>
