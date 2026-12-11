@@ -5,7 +5,7 @@
 // Titles are kept short so they still read in a crowded tab bar.
 import { useEffect } from "react";
 
-export default function TabTitle({ titles, away }: { titles: Record<string, string>; away: string }) {
+export default function TabTitle({ titles, away, awayIcon }: { titles: Record<string, string>; away: string; awayIcon?: string }) {
   useEffect(() => {
     if (location.pathname !== "/") return;
     let current = titles.top ?? document.title;
@@ -19,7 +19,14 @@ export default function TabTitle({ titles, away }: { titles: Record<string, stri
       const t = titles[pick] ?? titles.top;
       if (t && t !== current && !document.hidden) document.title = current = t;
     };
-    const onVis = () => { document.title = document.hidden ? away : current; };
+    // Optional: swap the favicon while the tab is in the background, restore it on return.
+    const icons = [...document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]')];
+    const original = icons.map((l) => l.href);
+    const awayHref = awayIcon ? `data:image/svg+xml,${encodeURIComponent(awayIcon)}` : null;
+    const onVis = () => {
+      document.title = document.hidden ? away : current;
+      if (awayHref) icons.forEach((l, i) => { l.href = document.hidden ? awayHref : original[i]; });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVis);
@@ -27,6 +34,6 @@ export default function TabTitle({ titles, away }: { titles: Record<string, stri
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [titles, away]);
+  }, [titles, away, awayIcon]);
   return null;
 }
