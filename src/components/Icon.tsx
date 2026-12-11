@@ -4,6 +4,11 @@
 import {
   Backpack,
   Bank,
+  LinkedinLogo,
+  GithubLogo,
+  Phone,
+  EnvelopeSimple,
+  Notebook,
   ChartBar,
   Drop,
   Barbell,
@@ -47,6 +52,11 @@ const MAP = {
   trophy: Trophy,
   medal: Medal,
   chart: ChartBar,
+  linkedin: LinkedinLogo,
+  github: GithubLogo,
+  phone: Phone,
+  mail: EnvelopeSimple,
+  blog: Notebook,
   drop: Drop,
 } as const;
 

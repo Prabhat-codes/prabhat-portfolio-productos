@@ -18,13 +18,11 @@ const why = [
 /** A 30-second summary for recruiters in a hurry. Styled with the host site's CSS variables. */
 export default function QuickView({ position = "bottom-left", ...c }: Props) {
   const [open, setOpen] = useState(false);
-  const [nudge, setNudge] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => setNudge(true), 9000);
     const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", k);
-    return () => { clearTimeout(t); window.removeEventListener("keydown", k); };
+    return () => window.removeEventListener("keydown", k);
   }, []);
 
   const pos = position === "bottom-right" ? "bottom-5 right-5" : position === "top-right" ? "top-16 right-4" : position === "above-dock" ? "bottom-[84px] left-4 md:bottom-6 md:left-6" : "bottom-5 left-5";
@@ -33,7 +31,7 @@ export default function QuickView({ position = "bottom-left", ...c }: Props) {
   return (
     <>
       <motion.button
-        onClick={() => { setOpen(true); setNudge(false); }}
+        onClick={() => setOpen(true)}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 2.2 }}
@@ -47,19 +45,6 @@ export default function QuickView({ position = "bottom-left", ...c }: Props) {
         </span>
         <span className="sm:hidden">30-sec version</span>
         <span className="hidden sm:inline">In a hurry? 30-sec version</span>
-        <AnimatePresence>
-          {nudge && !open && (
-            <motion.span
-              initial={{ opacity: 0, scale: 0.8, y: 6 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="absolute -top-11 left-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium shadow-md"
-              style={{ background: "var(--fg)", color: "var(--bg)" }}
-            >
-              Recruiter? Start here ↓
-            </motion.span>
-          )}
-        </AnimatePresence>
       </motion.button>
 
       <AnimatePresence>
