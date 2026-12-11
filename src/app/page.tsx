@@ -2,6 +2,7 @@ import Link from "next/link";
 import TabTitle from "@/components/TabTitle";
 import Appearance from "@/components/Appearance";
 import FeatureFlags from "@/components/FeatureFlags";
+import MetricTree from "@/components/MetricTree";
 import Terminal from "@/components/Terminal";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
@@ -332,6 +333,7 @@ export default async function Home() {
         </Reveal>
       </section>
 
+      <MetricTree />
       <FeatureFlags />
 
       {/* plans: 2x2 on laptop, heading takes the first tile */}
