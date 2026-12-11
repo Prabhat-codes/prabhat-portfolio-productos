@@ -14,6 +14,7 @@ export default function Extras({ email, resumeUrl }: { email: string; resumeUrl?
   const [endToast, setEndToast] = useState(false);
   const [exitCard, setExitCard] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [mailCopied, setMailCopied] = useState(false);
 
   useEffect(() => {
     console.log(
@@ -36,6 +37,16 @@ export default function Extras({ email, resumeUrl }: { email: string; resumeUrl?
         setTimeout(() => setEndToast(false), 5000);
       }
     };
+    // Any email link also copies the address (mailto does nothing on laptops without a mail app).
+    const onMail = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.('a[href^="mailto:"]') as HTMLAnchorElement | null;
+      if (!a) return;
+      navigator.clipboard?.writeText(a.href.replace("mailto:", "").split("?")[0]).then(() => {
+        setMailCopied(true);
+        setTimeout(() => setMailCopied(false), 2200);
+      }).catch(() => {});
+    };
+    document.addEventListener("click", onMail, true);
     const born = Date.now();
     const onLeave = (e: MouseEvent) => {
       if (e.relatedTarget || e.clientY > 8 || shown || Date.now() - born < 15000) return;
@@ -47,7 +58,7 @@ export default function Extras({ email, resumeUrl }: { email: string; resumeUrl?
     window.addEventListener("keydown", onKey);
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("mouseout", onLeave);
-    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("scroll", onScroll); document.removeEventListener("mouseout", onLeave); };
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("scroll", onScroll); document.removeEventListener("mouseout", onLeave); document.removeEventListener("click", onMail, true); };
   }, [email]);
 
   useEffect(() => {
@@ -98,6 +109,20 @@ export default function Extras({ email, resumeUrl }: { email: string; resumeUrl?
             <b className="flex items-center gap-2"><Icon name="thanks" size={20} className="text-[var(--accent)]" />You read all the way down. Thank you.</b>
             <span className="mt-1 block" style={{ color: "var(--muted)" }}>That&apos;s rarer than you&apos;d think. Tap to say hi →</span>
           </motion.a>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {mailCopied && (
+          <motion.div
+            role="status"
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 20, opacity: 0 }}
+            className="fixed bottom-24 left-1/2 z-[170] -translate-x-1/2 rounded-full border px-4 py-2 text-xs font-semibold shadow-xl"
+            style={{ background: "var(--fg)", color: "var(--bg)", borderColor: "var(--line)" }}
+          >
+            Email copied: {email}
+          </motion.div>
         )}
       </AnimatePresence>
       <AnimatePresence>
