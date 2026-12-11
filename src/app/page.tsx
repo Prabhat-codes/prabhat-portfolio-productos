@@ -4,6 +4,7 @@ import Appearance from "@/components/Appearance";
 import FeatureFlags from "@/components/FeatureFlags";
 import MetricTree from "@/components/MetricTree";
 import Terminal from "@/components/Terminal";
+import Shortcuts from "@/components/Shortcuts";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -45,6 +46,7 @@ export default async function Home() {
       <AskBot content={c} />
       <CommandPalette email={c.email} resume={c.resumeUrl} links={c.links} />
       <Terminal c={c} />
+      <Shortcuts />
 
       {/* nav */}
       <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[var(--bg)]/70 backdrop-blur-xl">

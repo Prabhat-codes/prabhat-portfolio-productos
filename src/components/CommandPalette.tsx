@@ -28,6 +28,7 @@ export default function CommandPalette({ email, resume, links }: { email: string
         run: () => { navigator.clipboard?.writeText(email); setToast("Email copied ✓"); },
       },
       { id: "terminal", label: "Open terminal", hint: "or press `", group: "Actions", run: () => window.dispatchEvent(new Event("open-terminal")) },
+      { id: "shortcuts", label: "Keyboard shortcuts", hint: "or press ?", group: "Actions", run: () => window.dispatchEvent(new Event("open-shortcuts")) },
       { id: "theme", label: "Toggle appearance", hint: "Light / dark", group: "Actions", run: () => setTheme(!document.documentElement.classList.contains("light")) },
       { id: "mail", label: "Send an email", hint: "Opens mail app", group: "Actions", run: () => (window.location.href = `mailto:${email}`) },
       { id: "resume", label: "Download résumé", hint: "PDF", group: "Actions", run: () => window.open(resume, "_blank") },
