@@ -4,6 +4,7 @@
 import {
   Backpack,
   Bank,
+  CaretDoubleDown,
   Coffee,
   Briefcase,
   Lightbulb,
@@ -55,6 +56,7 @@ const MAP = {
   trophy: Trophy,
   medal: Medal,
   chart: ChartBar,
+  down: CaretDoubleDown,
   coffee: Coffee,
   briefcase: Briefcase,
   idea: Lightbulb,

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import TabTitle from "@/components/TabTitle";
+import Appearance from "@/components/Appearance";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -53,6 +54,7 @@ export default async function Home() {
             <Link href="/blog" className="transition hover:text-white">Blog</Link>
           </nav>
           <div className="flex items-center gap-2">
+            <Appearance />
             <PaletteButton />
             <a href="#plans" className="hidden rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-black transition hover:bg-white/85 sm:inline-block">Hire me</a>
           </div>

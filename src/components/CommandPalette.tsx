@@ -1,5 +1,6 @@
 "use client";
 
+import { setTheme } from "./ThemeSwitch";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -26,6 +27,7 @@ export default function CommandPalette({ email, resume, links }: { email: string
         id: "copy", label: "Copy email address", hint: email, group: "Actions",
         run: () => { navigator.clipboard?.writeText(email); setToast("Email copied ✓"); },
       },
+      { id: "theme", label: "Toggle appearance", hint: "Light / dark", group: "Actions", run: () => setTheme(!document.documentElement.classList.contains("light")) },
       { id: "mail", label: "Send an email", hint: "Opens mail app", group: "Actions", run: () => (window.location.href = `mailto:${email}`) },
       { id: "resume", label: "Download résumé", hint: "PDF", group: "Actions", run: () => window.open(resume, "_blank") },
       ...links.filter((l) => !l.href.startsWith("mailto")).map((l) => ({
