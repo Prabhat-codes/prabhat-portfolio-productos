@@ -116,3 +116,21 @@ html.light .art-light { display: block; }
 @keyframes art-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
 .art-float { animation: art-float 6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .art-float { animation: none; } }
+
+/* Print: Ctrl+P gives a clean black-on-white page. Games, floating UI and effects are left out. */
+@media print {
+  html, html.dark, html.light {
+    --bg: #fff; --fg: #111; --muted: #444; --card: #fff; --line: #ccc; --paper: #fff;
+    --color-white: #111; --color-black: #fff; color-scheme: light;
+  }
+  html, body { background: #fff !important; color: #111 !important; }
+  header, nav, canvas, video, iframe, button, [role="status"], [role="dialog"], [data-noshare], [data-noprint],
+  #game, #lab, #north-star, #ship-or-kill, #puzzle, #flags, #metric-tree, #status, #notebook,
+  .fixed, .boot-screen, .cursor-blob, .hue-a, .grain, .noise::before { display: none !important; }
+  [style*="opacity"] { opacity: 1 !important; transform: none !important; }
+  * { animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; filter: none !important; backdrop-filter: none !important; }
+  section { padding-top: 14px !important; padding-bottom: 14px !important; break-inside: avoid-page; }
+  a[href^="http"]::after, a[href^="mailto"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; word-break: break-all; }
+  img { max-width: 100% !important; }
+  @page { margin: 14mm; }
+}
