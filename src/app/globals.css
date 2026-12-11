@@ -138,3 +138,9 @@ html.light .art-light { display: block; }
 /* Nav: the section on screen is highlighted with a small accent bar */
 header nav a[data-active] { color: var(--color-white); position: relative; }
 header nav a[data-active]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--accent); }
+
+/* Touch screens: invisible 44px tap areas on small header controls (looks unchanged) */
+@media (pointer: coarse) {
+  header a, header button { position: relative; }
+  header a::before, header button::before { content: ""; position: absolute; inset: -6px -4px; min-height: 44px; }
+}
