@@ -2,6 +2,7 @@ import Link from "next/link";
 import TabTitle from "@/components/TabTitle";
 import Appearance from "@/components/Appearance";
 import FeatureFlags from "@/components/FeatureFlags";
+import Terminal from "@/components/Terminal";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -40,6 +41,7 @@ export default async function Home() {
       <Extras email={c.email} />
       <AskBot content={c} />
       <CommandPalette email={c.email} resume={c.resumeUrl} links={c.links} />
+      <Terminal c={c} />
 
       {/* nav */}
       <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[var(--bg)]/70 backdrop-blur-xl">

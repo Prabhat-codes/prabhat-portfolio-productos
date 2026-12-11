@@ -27,6 +27,7 @@ export default function CommandPalette({ email, resume, links }: { email: string
         id: "copy", label: "Copy email address", hint: email, group: "Actions",
         run: () => { navigator.clipboard?.writeText(email); setToast("Email copied ✓"); },
       },
+      { id: "terminal", label: "Open terminal", hint: "or press `", group: "Actions", run: () => window.dispatchEvent(new Event("open-terminal")) },
       { id: "theme", label: "Toggle appearance", hint: "Light / dark", group: "Actions", run: () => setTheme(!document.documentElement.classList.contains("light")) },
       { id: "mail", label: "Send an email", hint: "Opens mail app", group: "Actions", run: () => (window.location.href = `mailto:${email}`) },
       { id: "resume", label: "Download résumé", hint: "PDF", group: "Actions", run: () => window.open(resume, "_blank") },
@@ -70,13 +71,16 @@ export default function CommandPalette({ email, resume, links }: { email: string
                 <input
                   ref={inputRef}
                   value={q}
-                  onChange={(e) => { setQ(e.target.value); setIdx(0); }}
+                  onChange={(e) => {
+                    if (e.target.value === ">") { setOpen(false); window.dispatchEvent(new Event("open-terminal")); return; }
+                    setQ(e.target.value); setIdx(0);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === "ArrowDown") { e.preventDefault(); setIdx((i) => Math.min(i + 1, filtered.length - 1)); }
                     if (e.key === "ArrowUp") { e.preventDefault(); setIdx((i) => Math.max(i - 1, 0)); }
                     if (e.key === "Enter") exec(filtered[idx]);
                   }}
-                  placeholder="Type a command or search…"
+                  placeholder="Search, or type > for the terminal…"
                   className="h-14 w-full bg-transparent text-[15px] outline-none placeholder:text-[#5d626c]"
                 />
                 <span className="kbd">esc</span>
