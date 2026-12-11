@@ -1,6 +1,7 @@
 import Link from "next/link";
 import TabTitle from "@/components/TabTitle";
 import Appearance from "@/components/Appearance";
+import FeatureFlags from "@/components/FeatureFlags";
 import { getContent } from "@/lib/data";
 import QuickView from "@/components/QuickView";
 import JsonLd from "@/components/JsonLd";
@@ -146,7 +147,7 @@ export default async function Home() {
       </section>
 
       {/* logos strip */}
-      <section className="border-y border-white/[0.06] py-10">
+      <section data-extra className="border-y border-white/[0.06] py-10">
         <p className="text-center text-xs uppercase tracking-[0.2em] text-[#5d626c]">Worked with teams at</p>
         <div className="mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-5 text-lg font-semibold tracking-tight text-white/40 md:text-2xl">
           {["Wells Fargo", "Pidilite", "XLRI", "FlaskAI", "IAESTE", "MIT Manipal"].map((n) => (
@@ -156,7 +157,7 @@ export default async function Home() {
       </section>
 
       {/* principles */}
-      <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+      <section data-extra className="mx-auto max-w-6xl px-5 py-14 md:py-20">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Operating principles</p>
           <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Built on four defaults.</h2>
@@ -251,7 +252,7 @@ export default async function Home() {
       <GitHubLive />
 
       {/* leadership */}
-      <section className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+      <section data-extra className="mx-auto max-w-6xl px-5 py-14 md:py-20">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Team leadership</p>
           <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">Scaling people, not just code.</h2>
@@ -295,7 +296,7 @@ export default async function Home() {
       </section>
 
       {/* stack + life */}
-      <section className="mx-auto grid max-w-6xl gap-4 px-5 py-24 md:grid-cols-2 md:py-32">
+      <section data-extra className="mx-auto grid max-w-6xl gap-4 px-5 py-14 md:grid-cols-2 md:py-20">
         <Reveal>
           <Spot className="h-full p-7 md:p-9">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Integrations</p>
@@ -328,6 +329,8 @@ export default async function Home() {
           </Spot>
         </Reveal>
       </section>
+
+      <FeatureFlags />
 
       {/* plans: 2x2 on laptop, heading takes the first tile */}
       <section id="plans" className="relative scroll-mt-20 overflow-hidden py-14 md:py-20">

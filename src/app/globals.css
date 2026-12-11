@@ -91,3 +91,7 @@ html.light [class*="bg-[#0"], html.light [class*="bg-[#1"] { background-color: #
 html.light [class*="from-[#2a2170]"] { --tw-gradient-from: #ece9ff; }
 html.light [class*="to-[#151233]"] { --tw-gradient-to: #f7f6ff; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* Feature flags */
+html.recruiter [data-extra] { display: none; }
+html.compact main > section { padding-top: 2.25rem !important; padding-bottom: 2.25rem !important; }
