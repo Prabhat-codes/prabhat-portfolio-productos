@@ -38,7 +38,7 @@ export default async function Home() {
       <TabTitle titles={{ top: "Prabhat OS", cases: "PRDs · Prabhat OS", changelog: "Release notes · Prabhat OS", builds: "Shipped · Prabhat OS", benchmarks: "Benchmarks · Prabhat OS", plans: "Say hello · Prabhat OS" }} away={"Build paused…"} />
       <JsonLd content={c} />
       <QuickView position="bottom-left" name={c.name} avatar={c.avatar} headline={c.headline} heroStats={c.heroStats} email={c.email} resumeUrl={c.resumeUrl} links={c.links} openTo={c.openTo} location={c.location} />
-      <Extras email={c.email} />
+      <Extras email={c.email} resumeUrl={c.resumeUrl} />
       <AskBot content={c} />
       <CommandPalette email={c.email} resume={c.resumeUrl} links={c.links} />
       <Terminal c={c} />

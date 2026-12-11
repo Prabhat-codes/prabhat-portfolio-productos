@@ -7,10 +7,13 @@ import Icon from "@/components/Icon";
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 const EMOJI = ["belt", "mountain", "rocket", "sparkle", "trophy", "pen", "pingpong", "bolt"];
 
-/** Small delights: a console hello for curious devs, a Konami easter egg, and a thank-you when you reach the end. */
-export default function Extras({ email }: { email: string }) {
+/** Small delights: a console hello for curious devs, a Konami easter egg, a thank-you when you reach the end,
+ *  and a one-time "before you go" card when the mouse heads for the tab bar (desktop, after 15 s, once per session). */
+export default function Extras({ email, resumeUrl }: { email: string; resumeUrl?: string }) {
   const [party, setParty] = useState(0);
   const [endToast, setEndToast] = useState(false);
+  const [exitCard, setExitCard] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     console.log(
@@ -33,9 +36,18 @@ export default function Extras({ email }: { email: string }) {
         setTimeout(() => setEndToast(false), 5000);
       }
     };
+    const born = Date.now();
+    const onLeave = (e: MouseEvent) => {
+      if (e.relatedTarget || e.clientY > 8 || shown || Date.now() - born < 15000) return;
+      if (!matchMedia("(pointer: fine)").matches || sessionStorage.getItem("exit-card")) return;
+      sessionStorage.setItem("exit-card", "1");
+      setExitCard(true);
+      setTimeout(() => setExitCard(false), 8000);
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("scroll", onScroll); };
+    document.addEventListener("mouseout", onLeave);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("scroll", onScroll); document.removeEventListener("mouseout", onLeave); };
   }, [email]);
 
   useEffect(() => {
@@ -86,6 +98,36 @@ export default function Extras({ email }: { email: string }) {
             <b className="flex items-center gap-2"><Icon name="thanks" size={20} className="text-[var(--accent)]" />You read all the way down. Thank you.</b>
             <span className="mt-1 block" style={{ color: "var(--muted)" }}>That&apos;s rarer than you&apos;d think. Tap to say hi →</span>
           </motion.a>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {exitCard && (
+          <motion.div
+            role="status"
+            initial={{ y: -90, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -90, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
+            className="fixed left-1/2 top-4 z-[160] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-2xl border px-5 py-4 text-sm shadow-2xl"
+            style={{ background: "var(--bg)", color: "var(--fg)", borderColor: "var(--line)" }}
+          >
+            <button type="button" aria-label="Close" onClick={() => setExitCard(false)} className="absolute right-3 top-2.5 text-lg opacity-50 transition hover:opacity-100">×</button>
+            <b className="block">Before you go</b>
+            <span className="mt-1 block" style={{ color: "var(--muted)" }}>Take the one-page version with you, or keep my email for later.</span>
+            <span className="mt-3 flex flex-wrap gap-2">
+              {resumeUrl && (
+                <a href={resumeUrl} target="_blank" className="rounded-full px-3.5 py-1.5 text-xs font-semibold" style={{ background: "var(--fg)", color: "var(--bg)" }}>Résumé (PDF)</a>
+              )}
+              <button
+                type="button"
+                onClick={() => { navigator.clipboard?.writeText(email); setCopied(true); }}
+                className="rounded-full border px-3.5 py-1.5 text-xs font-semibold"
+                style={{ borderColor: "var(--line)" }}
+              >
+                {copied ? "Copied" : "Copy email"}
+              </button>
+            </span>
+          </motion.div>
         )}
       </AnimatePresence>
     </>
