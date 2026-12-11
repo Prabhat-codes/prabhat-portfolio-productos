@@ -108,3 +108,11 @@ html.boot .hero-in, html.boot .word-in { animation-play-state: paused; }
 .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 600; padding: .6rem 1rem; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: .85rem; transition: top .2s; }
 .skip-link:focus { top: 1rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Figma art: one image per appearance, gentle float */
+.art-light { display: none; }
+html.light .art-dark { display: none; }
+html.light .art-light { display: block; }
+@keyframes art-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+.art-float { animation: art-float 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .art-float { animation: none; } }

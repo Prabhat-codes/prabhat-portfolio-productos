@@ -142,8 +142,15 @@ export default async function Home() {
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Case studies</p>
               <h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Four problems I solved.</h2>
+              <p className="mt-4 max-w-sm text-[var(--muted)]">Pick one to see the problem, what I did, and what changed.</p>
             </div>
-            <p className="max-w-sm text-[var(--muted)]">Pick one to see the problem, what I did, and what changed.</p>
+            {/* Figma-drawn: wireframe → spec → shipped */}
+            <div className="art-float hidden w-[340px] lg:block" aria-hidden>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/art/frames-dark.webp" alt="" width={910} height={530} loading="lazy" className="art-dark w-full" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/art/frames-light.webp" alt="" width={910} height={530} loading="lazy" className="art-light w-full" />
+            </div>
           </div>
         </Reveal>
         <Reveal><CaseTabs cases={c.caseStudies} /></Reveal>
