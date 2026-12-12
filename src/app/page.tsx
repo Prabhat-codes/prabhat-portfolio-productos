@@ -13,6 +13,7 @@ import JsonLd from "@/components/JsonLd";
 import Extras from "@/components/Extras";
 import SelectShare from "@/components/SelectShare";
 import NavSpy from "@/components/NavSpy";
+import LocalTime from "@/components/LocalTime";
 import AskBot from "@/components/AskBot";
 import { Counter, Reveal } from "@/components/motion";
 import CommandPalette, { PaletteButton } from "@/components/CommandPalette";
@@ -358,6 +359,7 @@ export default async function Home() {
             <Reveal className="flex flex-col justify-center md:pr-6">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">Say hello</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">Start with a conversation.</h2>
+              <LocalTime className="mt-3 font-mono text-xs text-[var(--muted)]" />
             </Reveal>
             {[
               { name: "Coffee chat", line: "20 minutes. Free. No slides.", cta: "Ask for a chat", href: `mailto:${c.email}?subject=Coffee%20chat`, icon: "coffee", hi: false },
