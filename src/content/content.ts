@@ -234,12 +234,12 @@ export const defaultContent: SiteContent = {
     {
       role: "Co-founder",
       org: "ELIXIR, interview prep for XLRI aspirants",
-      period: "2025 – 26",
+      period: "Jan – Jun 2026",
       points: ["Free mentoring for 180 aspirants by 25 students; 50 got into XLRI"],
     },
   ],
   achievements: [
-    { title: "National 1st Runner-Up, TENET at ISB", detail: "Beat IIM Ahmedabad, IIM Lucknow and ISB teams in the finals", year: "2025", category: "Case comps" },
+    { title: "National 1st Runner-Up, TENET at ISB", detail: "Beat IIM Ahmedabad, IIM Lucknow and ISB teams in the finals", year: "2026", category: "Case comps" },
     { title: "99.97 percentile, XAT 2025", detail: "Out of 95,000 candidates", year: "2025", category: "Exams" },
     { title: "Campus Winners, Asian Paints Cognoscenti", detail: "Supply chain case competition", year: "2025", category: "Case comps" },
     { title: "2nd National Runners-Up, National Consulting Olympiad", detail: "Consulting case competition", year: "2025", category: "Case comps" },
