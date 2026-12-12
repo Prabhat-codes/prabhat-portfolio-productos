@@ -16,6 +16,11 @@ export default async function BlogIndex() {
           <div className="core-empty">
             <p className="core-empty-big">The first essays are being drafted.</p>
             <p>Product teardowns, lessons from engineering-to-PM, and things I learn at XLRI. Check back soon.</p>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <span style={{ color: "var(--muted)" }}>Meanwhile:</span>
+              <Link href="/#cases" className="underline underline-offset-4">Read the PRDs →</Link>
+              <Link href="/#metric-tree" className="underline underline-offset-4">Build the metric tree →</Link>
+            </p>
           </div>
         ) : (
           <ul className="core-list">
