@@ -24,14 +24,22 @@ export default function Extras({ email, resumeUrl }: { email: string; resumeUrl?
 
   useEffect(() => {
     console.log(
-      "%cHey, you opened the console%c\nI like people who look under the hood. Try the Konami code (↑↑↓↓←→←→BA).\nOr just say hi: " + email,
+      "%cHey, you opened the console%c\nI like people who look under the hood. Try the Konami code (↑↑↓↓←→←→BA), or just type 'hire'.\nOr just say hi: " + email,
       "font: 700 16px system-ui; color: #ff7a45",
       "font: 13px system-ui",
     );
     let i = 0;
+    let typed = "";
     const onKey = (e: KeyboardEvent) => {
       i = e.key === KONAMI[i] ? i + 1 : e.key === KONAMI[0] ? 1 : 0;
       if (i === KONAMI.length) { i = 0; setParty((p) => p + 1); }
+      // Typing "hire" anywhere (outside a text field) also starts the party.
+      const t = e.target;
+      if (t instanceof Element && t.closest("input, textarea, [contenteditable]")) return;
+      if (e.key.length === 1) {
+        typed = (typed + e.key.toLowerCase()).slice(-4);
+        if (typed === "hire") { typed = ""; setParty((p) => p + 1); }
+      }
     };
     let shown = false;
     const onScroll = () => {
