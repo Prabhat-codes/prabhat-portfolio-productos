@@ -10,6 +10,27 @@ const tabs = [
   ["outcome", "Outcome"],
 ] as const;
 
+function CopyMd({ cs }: { cs: CaseStudy }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    const md = [
+      `# ${cs.title}`,
+      `${cs.org} · ${cs.year} · ${cs.kind}`,
+      `## Problem\n${cs.problem}`,
+      `## Approach\n${cs.approach}`,
+      `## Outcome\n${cs.outcome}`,
+      cs.metrics?.length ? `## Metrics\n${cs.metrics.map((m) => `- ${Object.values(m).join(": ")}`).join("\n")}` : "",
+      `Source: ${location.origin}/#cases`,
+    ].filter(Boolean).join("\n\n");
+    try { await navigator.clipboard.writeText(md); setDone(true); setTimeout(() => setDone(false), 1600); } catch {}
+  };
+  return (
+    <button type="button" onClick={copy} className="ml-auto inline-flex min-h-[32px] items-center rounded-md border border-[var(--line)] px-2 font-mono text-[11px] text-[var(--muted)] transition hover:text-[var(--fg)]">
+      {done ? "Copied" : "Copy as Markdown"}
+    </button>
+  );
+}
+
 /** Rough reading time from all the text in a case study (230 words a minute). */
 function readTime(cs: unknown) {
   const words = JSON.stringify(cs).replace(/"[a-zA-Z]+":/g, " ").split(/\s+/).filter(Boolean).length;
@@ -46,7 +67,8 @@ export default function CaseTabs({ cases }: { cases: CaseStudy[] }) {
           <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
           <span className="h-3 w-3 rounded-full bg-[#28c840]" />
           <span className="ml-3 truncate font-mono text-xs text-[var(--muted)]">prd/{cs.slug}.md · {readTime(cs)}</span>
-          <span className="ml-auto hidden rounded-full bg-[var(--lime)]/10 px-2 py-0.5 font-mono text-[11px] text-[var(--lime)] sm:inline">● Shipped</span>
+          <CopyMd cs={cs} />
+          <span className="ml-2 hidden rounded-full bg-[var(--lime)]/10 px-2 py-0.5 font-mono text-[11px] text-[var(--lime)] sm:inline">● Shipped</span>
         </div>
         <AnimatePresence mode="wait">
           <motion.div key={cs.slug} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }} className="p-6 md:p-10">
