@@ -10,6 +10,13 @@ const tabs = [
   ["outcome", "Outcome"],
 ] as const;
 
+/** Rough reading time from all the text in a case study (230 words a minute). */
+function readTime(cs: unknown) {
+  const words = JSON.stringify(cs).replace(/"[a-zA-Z]+":/g, " ").split(/\s+/).filter(Boolean).length;
+  const secs = Math.round((words / 230) * 60 / 5) * 5;
+  return secs < 60 ? `${Math.max(15, secs)} sec read` : `${Math.round(secs / 60)} min read`;
+}
+
 export default function CaseTabs({ cases }: { cases: CaseStudy[] }) {
   const [active, setActive] = useState(0);
   const [tab, setTab] = useState<(typeof tabs)[number][0]>("problem");
@@ -38,7 +45,7 @@ export default function CaseTabs({ cases }: { cases: CaseStudy[] }) {
           <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
           <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
           <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-          <span className="ml-3 truncate font-mono text-xs text-[var(--muted)]">prd/{cs.slug}.md</span>
+          <span className="ml-3 truncate font-mono text-xs text-[var(--muted)]">prd/{cs.slug}.md · {readTime(cs)}</span>
           <span className="ml-auto hidden rounded-full bg-[var(--lime)]/10 px-2 py-0.5 font-mono text-[11px] text-[var(--lime)] sm:inline">● Shipped</span>
         </div>
         <AnimatePresence mode="wait">

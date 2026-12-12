@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
 import { getPost } from "@/lib/data";
+import ReadProgress from "@/components/ReadProgress";
 
 export const revalidate = 60;
 
@@ -18,6 +19,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const html = await marked.parse(post.content || "");
   return (
     <main className="core-page">
+      <ReadProgress />
       <article className="core-wrap core-article">
         <Link href="/blog" className="core-back">← All writing</Link>
         <p className="core-kicker">
